@@ -116,7 +116,7 @@ const FORCE_URBANIA_FAQS: Array<{ question: string; answer: string }> = [
   {
     question: "Which vehicle should I rent for more than 17 people?",
     answer:
-      "For 18 to 21 people choose the 21 seater mini bus (₹34 per km), for 22 to 25 the 25 seater mini bus (₹38 per km), and for larger groups our 33, 40 and 50 seater tourist buses (₹45, ₹50 and ₹60 per km)."
+      "For 18 to 21 people choose the 21 seater mini bus (₹34 per km), for 22 to 25 the 25 seater mini bus, and for larger groups our 40 and 55 seater tourist buses. The 25 seater and the tourist buses are priced on request."
   },
   {
     question: "Are tolls, parking and permits included in the Urbania rental rate?",
@@ -146,7 +146,7 @@ router.get("/force-urbania", async (req, res, next) => {
       urbaniaRate,
       urbaniaTariff: urbTariff,
       urbaniaFares: urbaniaFareRows(urbaniaRate, urbTariff.minKmPerDay, urbTariff.driverBata),
-      title: "Force Urbania Rental in Bangalore | 17 Seater & Maharaja Urbania | Yogi Tours",
+      title: "Force Urbania Rental Bangalore | 12, 16 & 17 Seater from ₹38/km | Yogi Tours",
       metaDescription:
         "Force Urbania rental in Bangalore: 17 seater Urbania & Maharaja Urbania at ₹38/km with driver. Plus 12, 17, 21, 25 seaters & buses. Rated 4.9★, 24/7.",
       metaKeywords:

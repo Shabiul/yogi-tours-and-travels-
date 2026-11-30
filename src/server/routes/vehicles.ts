@@ -37,9 +37,10 @@ const VEHICLE_TITLE_OVERRIDE: Record<string, string> = {
   "9-seater-tempo-traveller": "9 Seater Tempo Traveller Rental Bangalore | AC Luxury Van | Yogi Tours",
   "force-urbania": "17 Seater Urbania Rental Bangalore | Force Urbania ₹38/km | Yogi Tours",
   "urbania-12-seater-maharaja": "12 Seater Maharaja Urbania Rental Bangalore | ₹38/km | Yogi Tours",
-  "maharaja-tempo-traveller": "Best 12 Seater Tempo Traveller Bangalore | Yogi Tours",
-  "tempo-traveller-17-seater": "17 Seater Tempo Traveller Rental Bangalore | AC Group Van | Yogi Tours",
-  "mini-bus-21-seater": "21 Seater Mini Bus Rental Bangalore | AC Group Coach | Yogi Tours",
+  "maharaja-tempo-traveller": "12 Seater Tempo Traveller Rental Bangalore | ₹22/km | Yogi Tours",
+  "tempo-traveller-17-seater": "17 Seater Tempo Traveller Rental Bangalore | ₹30/km AC | Yogi Tours",
+  "mini-bus-21-seater": "21 Seater Mini Bus Rental Bangalore | ₹34/km | Yogi Tours",
+  "mini-bus-25-seater": "25 Seater Mini Bus Rental Bangalore | AC with Driver | Yogi Tours",
   "innova-crysta": "Toyota Innova Crysta Rental Bangalore | Premium 7 Seater Cab | Yogi Tours"
 };
 
@@ -126,7 +127,7 @@ const VEHICLE_FAQS: Record<string, Array<{ question: string; answer: string }>> 
     {
       question: "Is there a Force Urbania for groups larger than 17?",
       answer:
-        "The Force Urbania seats up to 17 passengers. For 18 to 21 people we offer a 21 seater mini bus from ₹34/km, and for larger groups 25 seater mini buses and 33 to 50 seater tourist buses."
+        "The Force Urbania seats up to 17 passengers. For 18 to 21 people we offer a 21 seater mini bus from ₹34/km, and for larger groups the 25 seater mini bus and our 40 and 55 seater tourist buses."
     }
   ],
   "urbania-12-seater-maharaja": [
@@ -359,6 +360,14 @@ const CATEGORY_KEYWORDS: Record<VehicleCategory, string> = {
   "tourist-bus": "tourist bus rental bangalore, 40 seater tourist bus bangalore, 55 seater tourist bus bangalore, 50 seater bus bangalore"
 };
 
+// Category titles lead with the search phrase and the real starting rate, so a result
+// that already ranks shows the price people are searching for.
+const CATEGORY_TITLE: Partial<Record<VehicleCategory, string>> = {
+  "tempo-traveller": "Tempo Traveller Rental Bangalore | 9, 12 & 17 Seater from ₹22/km | Yogi Tours",
+  "mini-bus": "Mini Bus Rental Bangalore | 21 & 25 Seater from ₹34/km | Yogi Tours",
+  "tourist-bus": "Tourist Bus Rental Bangalore | 40 & 55 Seater Coaches | Yogi Tours"
+};
+
 const CATEGORY_INTRO: Record<VehicleCategory, string> = {
   car: "From compact sedans and the Maruti Dzire to the Innova Crysta and Hycross — cars for hire with driver for airport transfers, city travel and outstation trips.",
   "tempo-traveller": "Tempo Traveller rental in Bangalore across 9, 12 and 17 seater options, including the Force Urbania, with driver for family and group travel, outstation trips across Karnataka and airport transfers.",
@@ -442,7 +451,7 @@ router.get("/:category", async (req, res, next) => {
     const vehicles = await vehiclesByCategory(category);
     const categoryPath = `/fleet/${category}`;
     res.render("pages/vehicles-category", {
-      title: `${rentalLabel} Rental Bangalore | Yogi Tours`,
+      title: CATEGORY_TITLE[category] ?? `${rentalLabel} Rental Bangalore | Yogi Tours`,
       metaDescription: CATEGORY_META_DESCRIPTIONS[category] || clampDescription(`${CATEGORY_INTRO[category]} Transparent quotations, experienced drivers and well-maintained vehicles.`),
       metaKeywords: CATEGORY_KEYWORDS[category],
       canonicalPath: categoryPath,
