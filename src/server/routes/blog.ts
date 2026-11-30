@@ -41,8 +41,8 @@ const POST_MENTIONS: Record<string, Array<{ name: string; type?: string }>> = {
     { name: "Nilgiri Hills", type: "Place" }
   ],
   "force-urbania-vs-tempo-traveller-luxury-van-rental-bangalore": [
-    { name: "Force Urbania", type: "Vehicle" },
-    { name: "Tempo Traveller", type: "Vehicle" },
+    { name: "Force Urbania", type: "Thing" },
+    { name: "Tempo Traveller", type: "Thing" },
     { name: "Force Motors", type: "Organization" },
     { name: "Bengaluru", type: "City" }
   ],
@@ -60,9 +60,9 @@ const POST_MENTIONS: Record<string, Array<{ name: string; type?: string }>> = {
     { name: "Baba Budangiri", type: "Place" }
   ],
   "9-seater-tempo-traveller-bangalore-guide": [
-    { name: "9 Seater Tempo Traveller", type: "Vehicle" },
-    { name: "Tempo Traveller", type: "Vehicle" },
-    { name: "Toyota Innova Crysta", type: "Vehicle" },
+    { name: "9 Seater Tempo Traveller", type: "Thing" },
+    { name: "Tempo Traveller", type: "Thing" },
+    { name: "Toyota Innova Crysta", type: "Thing" },
     { name: "Bengaluru", type: "City" },
     { name: "Kempegowda International Airport", type: "Airport" },
     { name: "Coorg", type: "Place" },
@@ -73,9 +73,9 @@ const POST_MENTIONS: Record<string, Array<{ name: string; type?: string }>> = {
     { name: "Wayanad", type: "Place" }
   ],
   "17-seater-21-seater-tempo-traveller-urbania-mini-bus-bangalore-guide": [
-    { name: "17 Seater Tempo Traveller", type: "Vehicle" },
-    { name: "Force Urbania", type: "Vehicle" },
-    { name: "21 Seater Mini Bus", type: "Vehicle" },
+    { name: "17 Seater Tempo Traveller", type: "Thing" },
+    { name: "Force Urbania", type: "Thing" },
+    { name: "21 Seater Mini Bus", type: "Thing" },
     { name: "Bengaluru", type: "City" },
     { name: "Kempegowda International Airport", type: "Airport" },
     { name: "Tirupati", type: "City" },
@@ -85,9 +85,9 @@ const POST_MENTIONS: Record<string, Array<{ name: string; type?: string }>> = {
     { name: "Wayanad", type: "Place" }
   ],
   "16-seater-force-urbania-rental-bangalore-guide": [
-    { name: "Force Urbania", type: "Vehicle" },
+    { name: "Force Urbania", type: "Thing" },
     { name: "Force Motors", type: "Organization" },
-    { name: "16 Seater Force Urbania", type: "Vehicle" },
+    { name: "16 Seater Force Urbania", type: "Thing" },
     { name: "Bengaluru", type: "City" },
     { name: "Kempegowda International Airport", type: "Airport" },
     { name: "Karnataka", type: "State" },
@@ -401,7 +401,7 @@ router.get("/cost/:slug", (req, res, next) => {
         mentions: [
           { name: post.destination.name, type: "Place" },
           { name: post.origin.name, type: "Place" },
-          { name: post.vehicle.name, type: "Vehicle" }
+          { name: post.vehicle.name, type: "Thing" }
         ]
       }),
       breadcrumbSchema([
@@ -447,8 +447,8 @@ router.get("/compare/:slug", (req, res, next) => {
         image: photo,
         mentions: [
           { name: post.destination.name, type: "Place" },
-          { name: post.vehicleA.name, type: "Vehicle" },
-          { name: post.vehicleB.name, type: "Vehicle" }
+          { name: post.vehicleA.name, type: "Thing" },
+          { name: post.vehicleB.name, type: "Thing" }
         ]
       }),
       breadcrumbSchema([
@@ -495,7 +495,7 @@ router.get("/itinerary/:slug", (req, res, next) => {
         mentions: [
           { name: post.destination.name, type: "Place" },
           { name: post.origin.name, type: "Place" },
-          { name: post.vehicle.name, type: "Vehicle" }
+          { name: post.vehicle.name, type: "Thing" }
         ]
       }),
       breadcrumbSchema([
